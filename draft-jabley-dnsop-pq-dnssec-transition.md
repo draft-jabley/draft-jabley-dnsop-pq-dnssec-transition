@@ -83,7 +83,7 @@ informative:
       organization: Cloudflare
     date: 2026
     seriesinfo:
-      Internet-Draft: draft-jabley-dnsop-local-signing-algorithm-policy-02
+      Internet-Draft: draft-jabley-dnsop-local-signing-algorithm-policy-03
     refcontent: Work in Progress
 
 --- abstract
@@ -199,6 +199,14 @@ Traditional algorithm:
   finite field or elliptic curve discrete logarithms, or related
   problems, such as RSA, ECDSA and EdDSA. This is the "traditional
   asymmetric cryptographic algorithm" of {{Section 2 of RFC9794}}.
+
+An algorithm that combines a post-quantum component with a traditional
+one, so that a signature is valid only if both components are, is a
+post-quantum algorithm for the purposes of this document. {{RFC9794}}
+calls this a "PQ/T hybrid composite"; examples are proposed in
+{{?I-D.huque-dnsop-composite-mldsa}}. A zone whose DS RRSet contains
+only algorithms of this kind has no traditional algorithm left to
+retire ({{retirement}}).
 
 {{RFC9794}} notes other terms in use for the same distinction:
 "quantum-resistant" or "quantum-safe" for post-quantum algorithms,
@@ -459,7 +467,9 @@ What it does not provide:
   top-level domain are signed only with traditional algorithms, this
   workstream protects nothing beneath them, however carefully the zones
   below are signed. Nor does it protect clients of resolvers that do
-  not apply the policy.
+  not apply the policy, or anyone against a weakness in the
+  post-quantum algorithm itself, as described in the security
+  considerations of {{I-D.jabley-dnsop-local-signing-algorithm-policy}}.
 
 ## Final Step: Retirement of Traditional Algorithms {#retirement}
 
@@ -704,6 +714,13 @@ use of AI tools, and added this change history.
 Split the abstract into paragraphs. Updated the references to
 companion drafts.
 
+## draft-jabley-dnsop-pq-dnssec-transition-02
+
+Said that an algorithm combining post-quantum and traditional
+components counts as a post-quantum algorithm. Said that the resolver
+workstream does not protect against weaknesses in post-quantum
+algorithms.
+
 
 # Acknowledgments
 {:numbered="false"}
@@ -713,7 +730,7 @@ plan can happen in parallel, and suggested calling them something
 other than phases.
 
 This document was prepared with the help of two AI tools. Claude Code
-(Claude Opus 5.5, Anthropic) was used to explore ideas, to research prior work, to
+(Claude Opus 5.5 and 5.6, Anthropic) was used to explore ideas, to research prior work, to
 check statements about other documents and IANA registries, and to
 check the document for internal consistency. Lumo (Lumo Max 2.0, Proton) was
 used for an independent review of the document before submission. The
